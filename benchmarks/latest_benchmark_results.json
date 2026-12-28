@@ -1,0 +1,110 @@
+﻿{
+    "measured_at_utc":  "2026-12-28T14:28:55.7654316Z",
+    "machine":  {
+                    "os_caption":  "Microsoft Windows 10 Pro",
+                    "os_build":  "19045",
+                    "cpu_name":  "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+                    "cores":  6,
+                    "ram_gb":  15.9
+                },
+    "scenarios":  [
+                      {
+                          "id":  "scenario_1_2_mode_b_full_ui",
+                          "name":  "Mode B — Giao diện chính mở đầy đủ (oncord-desktop + cây tiến trình WebView2)",
+                          "cold_start_ms":  655,
+                          "settled_sample_1":  {
+                                                   "main_private_ws_mb":  5.65,
+                                                   "main_working_set_mb":  32.6,
+                                                   "main_private_bytes_mb":  7.4,
+                                                   "child_process_count":  6,
+                                                   "child_private_ws_mb":  69.87,
+                                                   "child_working_set_mb":  305.66,
+                                                   "total_private_ws_mb":  75.52,
+                                                   "total_working_set_mb":  338.26,
+                                                   "total_commit_mb":  173.35,
+                                                   "cpu_percent":  0
+                                               },
+                          "settled_sample_2":  {
+                                                   "main_private_ws_mb":  5.64,
+                                                   "main_working_set_mb":  32.59,
+                                                   "main_private_bytes_mb":  7.36,
+                                                   "child_process_count":  6,
+                                                   "child_private_ws_mb":  70.1,
+                                                   "child_working_set_mb":  306.02,
+                                                   "total_private_ws_mb":  75.74,
+                                                   "total_working_set_mb":  338.61,
+                                                   "total_commit_mb":  173.5,
+                                                   "cpu_percent":  0
+                                               },
+                          "target_ram_mb":  200,
+                          "pass_target":  true
+                      },
+                      {
+                          "id":  "scenario_3_mode_a_background_idle",
+                          "name":  "Mode A — Chạy nền khay hệ thống (0 tiến trình WebView2)",
+                          "metrics":  {
+                                          "main_private_ws_mb":  4,
+                                          "main_working_set_mb":  21.77,
+                                          "main_private_bytes_mb":  5.24,
+                                          "child_process_count":  0,
+                                          "child_private_ws_mb":  0,
+                                          "child_working_set_mb":  0,
+                                          "total_private_ws_mb":  4,
+                                          "total_working_set_mb":  21.77,
+                                          "total_commit_mb":  5.24,
+                                          "cpu_percent":  0
+                                      },
+                          "target_ram_mb":  100,
+                          "pass_target":  true
+                      },
+                      {
+                          "id":  "scenario_4_6_mode_a_active_voice_rnnoise",
+                          "name":  "Mode A — Đang tham gia Voice Chat (Opus 32kbps + RNNoise + AEAD UDP) với UI ẩn",
+                          "settled_sample_1":  {
+                                                   "main_private_ws_mb":  4.44,
+                                                   "main_working_set_mb":  23.71,
+                                                   "main_private_bytes_mb":  5.63,
+                                                   "child_process_count":  0,
+                                                   "child_private_ws_mb":  0,
+                                                   "child_working_set_mb":  0,
+                                                   "total_private_ws_mb":  4.44,
+                                                   "total_working_set_mb":  23.71,
+                                                   "total_commit_mb":  5.63,
+                                                   "cpu_percent":  0
+                                               },
+                          "settled_sample_2":  {
+                                                   "main_private_ws_mb":  4.44,
+                                                   "main_working_set_mb":  23.71,
+                                                   "main_private_bytes_mb":  5.63,
+                                                   "child_process_count":  0,
+                                                   "child_private_ws_mb":  0,
+                                                   "child_working_set_mb":  0,
+                                                   "total_private_ws_mb":  4.44,
+                                                   "total_working_set_mb":  23.71,
+                                                   "total_commit_mb":  5.63,
+                                                   "cpu_percent":  0
+                                               },
+                          "peak_private_mb":  4.44,
+                          "target_ram_mb":  100,
+                          "pass_target":  true
+                      },
+                      {
+                          "id":  "scenario_5_mode_b_active_voice_with_full_ui",
+                          "name":  "Mode B — Đang tham gia Voice Chat (Opus + RNNoise) với giao diện chính mở",
+                          "metrics":  {
+                                          "main_private_ws_mb":  5.94,
+                                          "main_working_set_mb":  34.03,
+                                          "main_private_bytes_mb":  7.69,
+                                          "child_process_count":  6,
+                                          "child_private_ws_mb":  67.01,
+                                          "child_working_set_mb":  296,
+                                          "total_private_ws_mb":  72.95,
+                                          "total_working_set_mb":  330.03,
+                                          "total_commit_mb":  167.43,
+                                          "cpu_percent":  0
+                                      },
+                          "target_ram_mb":  200,
+                          "pass_target":  true
+                      }
+                  ]
+}

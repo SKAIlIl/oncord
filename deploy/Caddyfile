@@ -1,0 +1,4 @@
+{$ONCORD_DOMAIN:chat.example.com} {
+    encode zstd gzip
+    reverse_proxy oncord-server:9550
+}

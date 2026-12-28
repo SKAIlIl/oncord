@@ -1,0 +1,17 @@
+name = "oncord-signaling"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oncord-signaling-db"
+database_id = "ddbdbab0-5967-4c9d-a3ef-530c6abbdf6f"
+
+[durable_objects]
+bindings = [
+  { name = "REALTIME_HUB", class_name = "RealtimeHub" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RealtimeHub"]

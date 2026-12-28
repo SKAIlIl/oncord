@@ -1,0 +1,65 @@
+# Oncord Production Server Stack (Server + Built-in Rust SFU + PostgreSQL 16 + COTURN + Caddy Auto-TLS)
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: oncord
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: oncord
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ../crates/oncord-server/migrations/0001_init_postgres.sql:/docker-entrypoint-initdb.d/0001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oncord"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  oncord-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.server
+    restart: unless-stopped
+    environment:
+      ONCORD_HTTP_BIND: "0.0.0.0:9550"
+      ONCORD_VOICE_UDP_BIND: "0.0.0.0:9555"
+      ONCORD_PUBLIC_VOICE_HOST: ${ONCORD_PUBLIC_HOST:?Set public domain or IP}
+      ONCORD_JWT_SECRET: ${ONCORD_JWT_SECRET:?Set 32+ char JWT secret}
+      ONCORD_ADMIN_RELEASE_TOKEN: ${ONCORD_ADMIN_RELEASE_TOKEN:?Set release publish token}
+      ONCORD_STUN_URLS: "stun:${ONCORD_PUBLIC_HOST}:3478"
+      ONCORD_TURN_URLS: "turn:${ONCORD_PUBLIC_HOST}:3478?transport=udp,turn:${ONCORD_PUBLIC_HOST}:3478?transport=tcp"
+      ONCORD_TURN_SECRET: ${ONCORD_TURN_SECRET:?Set shared coturn HMAC secret}
+      ONCORD_MAX_ATTACHMENT_MB: "4"
+    ports:
+      - "9555:9555/udp"
+    volumes:
+      - oncord_data:/var/lib/oncord
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command: ["-c", "/etc/coturn/turnserver.conf", "--static-auth-secret=${ONCORD_TURN_SECRET}"]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - oncord-server
+
+volumes:
+  pg_data:
+  oncord_data:
+  caddy_data:

@@ -1,0 +1,18 @@
+FROM rust:1.83-bookworm AS builder
+WORKDIR /src
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    pkg-config libopus-dev libasound2-dev cmake build-essential && \
+    rm -rf /var/lib/apt/lists/*
+COPY . .
+RUN cargo build --release -p oncord-server
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates libopus0 && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd -m -u 10001 oncord
+COPY --from=builder /src/target/release/oncord-server /usr/local/bin/oncord-server
+USER oncord
+ENV ONCORD_SERVER_DATA_DIR=/var/lib/oncord
+EXPOSE 9550/tcp 9555/udp
+CMD ["/usr/local/bin/oncord-server"]

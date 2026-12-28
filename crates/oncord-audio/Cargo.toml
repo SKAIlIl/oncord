@@ -1,0 +1,16 @@
+[package]
+name = "oncord-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Ultra-low-RAM Native Rust Voice Engine: WASAPI (cpal), RNNoise DSP, Opus 1.6 static codec, and ChaCha20-Poly1305 encrypted transport"
+
+[dependencies]
+oncord-protocol = { path = "../oncord-protocol" }
+chacha20poly1305 = "0.10"
+cpal = "0.15"
+nnnoiseless = "0.5"
+parking_lot = "0.12"
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.40", features = ["net", "sync", "time", "rt", "macros"] }
+tracing = "0.1"

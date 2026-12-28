@@ -27,6 +27,10 @@ jobs:
         working-directory: apps/desktop
         run: npm ci
 
+      - name: Install Tauri CLI
+        working-directory: apps/desktop
+        run: npm install --no-save @tauri-apps/cli
+
       - name: Build Tauri app
         working-directory: apps/desktop
         run: npx tauri build

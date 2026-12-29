@@ -11,6 +11,9 @@ permissions:
 jobs:
   build-windows:
     runs-on: windows-latest
+    env:
+      VCPKG_ROOT: C:\vcpkg
+      VCPKGRS_DYNAMIC: 0
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -22,6 +25,18 @@ jobs:
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Opus via vcpkg
+        shell: pwsh
+        run: |
+          if (!(Test-Path "$env:VCPKG_ROOT\vcpkg.exe")) {
+            git clone https://github.com/microsoft/vcpkg.git $env:VCPKG_ROOT
+            & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat"
+          }
+          & "$env:VCPKG_ROOT\vcpkg.exe" install opus:x64-windows-static
+          $libPath = "$env:VCPKG_ROOT\installed\x64-windows-static\lib"
+          echo "LIB=$libPath;$env:LIB" >> $env:GITHUB_ENV
+          echo "OPUS_LIB_DIR=$libPath" >> $env:GITHUB_ENV
 
       - name: Install frontend dependencies
         working-directory: apps/desktop
